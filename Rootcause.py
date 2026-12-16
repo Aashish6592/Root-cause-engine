@@ -1,4 +1,6 @@
 from itertools import combinations
+from operator import truth
+from operator import truth
 import duckdb
 import numpy as np
 import pandas as pd
@@ -34,20 +36,21 @@ def root_cause(date):
 
     table = pd.DataFrame(results, columns=["segment", "excess_loss", "score"])
     return table.sort_values("score", ascending=False).head(3)
+     
+if __name__ == "__main__":
+    truth = {
+        "2025-06-10": "region=North",
+        "2025-08-13": "region=South",
+        "2025-11-19": "category=Electronics",
+        "2026-01-21": "category=Grocery",
+        "2026-03-07": "customer_type=Returning",
+    }
 
-truth = {                       # jo problems humne daali thi
-    "2025-06-10": "region=North",
-    "2025-11-19": "category=Electronics",
-    "2026-03-07": "customer_type=Returning",
-    "2025-08-13": "region=South",
-    "2026-01-21": "category=Grocery",
-}
+    alerts = pd.read_csv("alerts.csv").order_date.astype(str).str[:10].tolist()
+    hits = [d for d in alerts if d in truth]
 
-alerts = pd.read_csv("alerts.csv").order_date.astype(str).str[:10].tolist()
-hits = [d for d in alerts if d in truth]
+    print("Recall:", len(hits), "/", len(truth))
+    print("Precision:", len(hits), "/", len(alerts))
 
-print("Recall:", len(hits), "/", len(truth))
-print("Precision:", len(hits), "/", len(alerts))
-
-correct = sum(root_cause(d).segment.iloc[0] == c for d, c in truth.items())
-print("Root cause right:", correct, "/", len(truth))
+    correct = sum(root_cause(d).segment.iloc[0] == c for d, c in truth.items())
+    print("Root cause right:", correct, "/", len(truth))
