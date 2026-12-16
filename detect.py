@@ -18,3 +18,4 @@ df["z"] = df.change / (1.4826 * mad)
 
 alerts = df[(df.z < -3) & (df.change < -0.08)]
 print(alerts.to_string(index=False))
+alerts.to_csv("alerts.csv", index=False)
