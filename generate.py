@@ -28,6 +28,8 @@ def drop_orders(date, column, value, share):
 
 drop_orders("2025-06-10", "region", "North", 0.6)
 drop_orders("2025-11-19", "category", "Electronics", 0.8)
+drop_orders("2025-08-13", "region", "South", 0.3)      
+drop_orders("2026-01-21", "category", "Grocery", 0.7)  
 
 hit = (orders.order_date == "2026-03-07") & (orders.customer_type == "Returning")
 orders.loc[hit, "amount"] *= 0.6

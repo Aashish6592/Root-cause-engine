@@ -39,6 +39,8 @@ truth = {                       # jo problems humne daali thi
     "2025-06-10": "region=North",
     "2025-11-19": "category=Electronics",
     "2026-03-07": "customer_type=Returning",
+    "2025-08-13": "region=South",
+    "2026-01-21": "category=Grocery",
 }
 
 alerts = pd.read_csv("alerts.csv").order_date.astype(str).str[:10].tolist()
